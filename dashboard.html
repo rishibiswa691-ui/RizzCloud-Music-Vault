@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RizzCloud Music Vault</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <div>
+                <h1>RizzCloud Music Vault</h1>
+                <h3>Welcome to your dashboard, {{username}}</h3>
+                <h3>Total Songs Uploaded: {{ total_songs }}</h3>
+            </div>
+            <a href="/logout">
+                <button>Logout</button>
+            </a>
+        </div>
+
+        <div class="section-box">
+            <form method="POST" enctype="multipart/form-data">
+                <label>Select Music File:</label>
+                <br>
+                <input type = "file" name="music_file">
+                <br><br>
+            
+                <button type="submit">Upload</button>
+            </form>
+            {%if message%}
+                <p style="color: lightgreen;">{{message}}</p>
+            {%endif%}
+        </div>
+
+        <div class="section-box">
+            <h2>Uploaded Songs</h2>
+
+            <ul>
+                {% for file in files %}
+                    <li>
+                        <div class="song-card">
+                            <p class="song-title">🎵{{file}}</p>
+
+                            <br><br>
+
+                            <audio controls>
+                                <source src="{{ url_for('uploaded_file', filename=file)}}">
+                            </audio>
+
+                            <br><br>
+
+                            <a href="/delete/{{ file }}">
+                                <button>Delete</button>
+                            </a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

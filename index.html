@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RizzCloud Music Vault</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to RizzCloud Music Vault</h1>
+
+        <p>Your secure cloud-based music storage system.</p>
+
+        <hr>
+
+        <h2>User Login</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>Username:</label>
+            <br>
+            <input type="text" name="username">
+            <br><br>
+
+            <label>Password:</label>
+            <br>
+            <input type="password" name="password">
+            <br><br>
+
+            <button type="submit">Login</button>
+
+            <br><br>
+
+            {%if error%}
+                <p style="color: red;">{{error}}</p>
+            {%endif%}
+
+            <p>Don't have an account?
+                <a href="/signup">Sign Up</a>
+            </p>
+        </form>
+    </div>
+</body>
+</html>
